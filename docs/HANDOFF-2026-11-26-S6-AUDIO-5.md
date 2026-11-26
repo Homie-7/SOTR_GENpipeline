@@ -38,3 +38,13 @@ review; and/or (B) play the 1080 S6 set (same timing, ~1/3 of the data rate) if 
    qscale (keeps alpha), test in a 04_WORKING_FILES folder first.
 2. Any read-me edit: update `_SHA256.txt` (the read-me IS hashed) and copy to D: on the PC.
 3. No render or spend without his yes.
+
+## Part 6 (live chat, 26 Nov): voice vs picture events CHECKED, 0 cr, nothing changed
+- Aron wav voice = Darrin wav voice, 4 s windows, lag 0.000, r 1.00 from 0 to 104 s.
+- faster-whisper medium fr on Aron wav (`docs/S6-ARON-WORDS-2026-11-26.txt`): every word time = the S6-FR-CUES table (within 0.04 s; first word 16.16 vs 15.94).
+- Picture events in the approved review (`06_S6_wars_FRENCH_review.mp4`, wall brightness rise peaks): AUSTERLITZ L 33.33, WAGRAM R 34.62,
+  IÉNA C 36.21, EYLAU L 37.83, FRIEDLAND R 39.04, famine L 45.71, executions R 47.42, mort C 49.21, LIBERTÉ L 52.79, ÉGALITÉ C 53.96,
+  FRATERNITÉ R 55.46, WATERLOO C 63.33. Spoken: 33.06, 34.26, 35.92, 37.52, 38.74, 45.38, 47.12, 48.88, 52.86, 54.20, 55.82, 63.00.
+  => In the files, each picture is ON its word (peak 0-0.4 s after the word; the bloom starts 0.35 s before). No cue is off in the file.
+- So the fault is in show playback, not in the files. Asked Homie: which moment, early or late, by how much, does the gap grow, and
+  does QLab play the embedded sound or a separate wav.
