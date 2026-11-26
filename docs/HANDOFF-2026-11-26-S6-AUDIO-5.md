@@ -2,7 +2,14 @@
 
 Mode: POST, Mac on T9, 0 credits. Replies to Homie in ASD-STE100. Show is GOING LIVE: no time for the showrunner.
 
-## QUESTION FOR HOMIE (top)
+## CORRECTION FROM HOMIE (overrides the question below, 26 Nov, verbatim)
+"The issue is the voice is not matching the stuff coming on screen so not sure what you have investigated. its not about sahaj's scene. taht is working fine in q lab"
+=> The fault is VOICE vs PICTURE EVENTS inside S6 (lip/word cues vs what appears on screen), not file sync and not Sahaj.
+Note: the embedded sound = Aron wav and the 4K picture = the approved review picture (lag 0). So check the picture cue
+times (`docs/S6-FR-CUES.md`, `render_s6.py --retime-fr` TMAP) against the WORDS in Aron's wav (transcribe it, word times),
+list each cue that is off and by how much, then propose the re-time to Homie before any render.
+
+## OLD QUESTION (superseded)
 Which fix: (A) QLab cue: start Sahaj's clip 112.5 s (1:52.5) after the S6 start, layered UNDER S6, as in the approved
 review; and/or (B) play the 1080 S6 set (same timing, ~1/3 of the data rate) if the 4K picture lags the sound in playback.
 
