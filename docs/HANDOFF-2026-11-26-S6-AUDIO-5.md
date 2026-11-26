@@ -48,3 +48,11 @@ review; and/or (B) play the 1080 S6 set (same timing, ~1/3 of the data rate) if 
   => In the files, each picture is ON its word (peak 0-0.4 s after the word; the bloom starts 0.35 s before). No cue is off in the file.
 - So the fault is in show playback, not in the files. Asked Homie: which moment, early or late, by how much, does the gap grow, and
   does QLab play the embedded sound or a separate wav.
+
+## Part 7 (live chat, 26 Nov): side-by-side review for Homie, 0 cr
+- Homie: "can you do a composite render with arons final audio and our 4k files so I can hear and see side by side" /
+  "I am told its not aligning at some point, but I cant talk to him right now so I need to hear and see myself".
+- Built `04_WORKING_FILES/S6_aron_4K_review/S6_4K_with_Aron_final_audio_REVIEW.mp4` (2144x600, 24 fps, 128.25 s, H.264 + AAC):
+  the 3 show 4K files (alpha over black) scaled side by side + Aron wav as sound. Frames at 34.8 s and 64 s checked (Austerlitz/Wagram, Waterloo).
+  ffmpeg on the Mac has no drawtext: labels via a Pillow PNG; no burned timecode (use the player's clock).
+- NEXT: wait for Homie's notes (which moment is off, early or late). Nothing changed in 01_FINAL_FOR_SHOW.
