@@ -52,7 +52,18 @@ DUR = 165.0
 FULL_W, FULL_H = 4680, 1080
 WALLS = {'L': (0, 1440), 'C': (1440, 3240), 'R': (3240, 4680)}
 MARGIN = 90                      # 300 mm on a 4800 mm / 1440 px flat
-SRC = r'C:\Users\Homie\Documents\SOTR_MEDIA\02_APPROVED_BUILDING_BLOCKS\S6_public_domain'
+_WIN_MEDIA = r'C:\Users\Homie\Documents\SOTR_MEDIA'
+_MAC_MEDIA = '/Volumes/DMD T9/SOTR/HF/SOTR_MEDIA'
+
+
+def _media(p):
+    """A SOTR_MEDIA path written for the PC; on the Mac (no C:) it maps onto the T9's SOTR_MEDIA."""
+    if os.name == 'nt' or not p.startswith(_WIN_MEDIA):
+        return p
+    return os.path.join(_MAC_MEDIA, *p[len(_WIN_MEDIA) + 1:].split('\\'))
+
+
+SRC = _media(r'C:\Users\Homie\Documents\SOTR_MEDIA\02_APPROVED_BUILDING_BLOCKS\S6_public_domain')
 FONTS = os.path.join(os.path.dirname(__file__), 'fonts')
 F32 = np.float32
 
@@ -174,6 +185,9 @@ FR_KNOTS = [(0.00, 0.0), (15.94, 18.0), (19.26, 23.5), (24.84, 32.0), (29.84, 38
             (51.42, 79.0), (52.86, 82.4), (54.20, 84.4), (55.80, 86.4), (58.10, 96.0), (62.50, 101.0), (64.68, 105.0),
             (68.92, 110.0), (75.28, 121.0), (78.80, 124.0), (80.08, 126.0), (81.84, 128.0), (83.90, 130.5), (88.60, 137.5),
             (90.74, 141.0), (97.50, 145.0), (99.28, 147.0), (112.78, 160.5), (120.25, 165.0), (121.25, 165.0)]
+# --no-sea (Homie 26 Nov, go-live): the map no longer sinks into Sahaj's blurred first frame, so no horizon shows
+# through as it liquefies; it goes straight to transparency in the ink dissolve. OFF by default (approved build unchanged).
+NO_SEA = False
 INK0, INK1 = 112.78, 120.25                     # the ink dissolve (new s, real time); clear 120.25-121.25
 FLEUR_COLS, FLEUR_ROWS = 10, 9                   # Louise's flag: 10 across, 9 rows, alternate rows offset half a cell
 _TMAP = None
@@ -813,7 +827,7 @@ class ClothFlag:
 
 
 # --------------------------------------------------------------------------- the GENERATED flag and smoke
-GEN = r'C:\Users\Homie\Documents\SOTR_MEDIA\02_APPROVED_BUILDING_BLOCKS\S6_generated'   # moved here 2026-10-02
+GEN = _media(r'C:\Users\Homie\Documents\SOTR_MEDIA\02_APPROVED_BUILDING_BLOCKS\S6_generated')   # moved here 2026-10-02
 GEN_FLAG = os.path.join(GEN, 'S6-FLAG_loop.mov')          # tools/s6_loops.py: probe + Sequel, crossfade-looped
 GEN_SMOKE = os.path.join(GEN, 'S6-SMOKE_loop.mov')
 
@@ -1240,7 +1254,7 @@ class GenFlag:
             TW, TH = int(round(cw * k)), int(round(2 * ch * k))
             # the fleur: one heraldic fleur cut from Wikimedia Commons' Flag_of_Royalist_France.svg (public domain),
             # rasterised by tools/fleur_mask.py (coverage mask + the drawing's own shading)
-            fd = r'C:\Users\Homie\Documents\SOTR_MEDIA\05_REFERENCE_UPLOADS\S6_fleur'
+            fd = _media(r'C:\Users\Homie\Documents\SOTR_MEDIA\05_REFERENCE_UPLOADS\S6_fleur')
             cov = np.asarray(Image.open(os.path.join(fd, 'fleur_mask.png')), F32) / 255
             shd = np.asarray(Image.open(os.path.join(fd, 'fleur_shade.png')), F32) / 255
             gh = max(4, int(round(0.75 * ch * k)))
@@ -1619,7 +1633,7 @@ class MapJourney:
 # v7 (Meeting 6, 2026-11-03, docs/PLAN-MEETING6.md): the map spans all three walls and zooms toward Senegal, the sea
 # washes in from LEFT and RIGHT and becomes Sahaj's first frame. OFF by default (--v7).
 V7 = False
-SAHAJ_DIR = r'C:\Users\Homie\Documents\SOTR_MEDIA\05_REFERENCE_UPLOADS\S6_handoff_Sahaj'
+SAHAJ_DIR = _media(r'C:\Users\Homie\Documents\SOTR_MEDIA\05_REFERENCE_UPLOADS\S6_handoff_Sahaj')
 V7_K0, V7_K1, V7_ZT = 1.0, 1.9, 164.0      # zoom (base = 48 deg tall) at MAP_T0, and at V7_ZT; log-rate, never stops
 V7_COURSE = 0.93                           # the line keeps drawing until the map has dissolved, and never reaches the end
 V7_W0, V7_M0, V7_M1 = 153.0, 157.0, 164.0  # caustic light arrives; the hand-over starts; the water is fully Sahaj's
@@ -1741,6 +1755,8 @@ class MapJourneyV7(MapJourney):
         dy = (f1[..., 2] + f2[..., 2]) * 0.5 * amp
         mapr = cv2.remap(canvas, self.mx + dx, self.my + dy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
         sink = (0.6 * ss(0.05, 0.9, ssf(V7_W0 + 1.0, V7_M1, t)))        # pigment runs into the water's colour
+        if NO_SEA:
+            sink = 0.0                                                  # Homie 26 Nov: no Sahaj sea, no horizon
         lowm = self._low(mapr)
         mapw = lowm * (1 - sink) + self.sea_low * sink + (mapr - lowm) * (1 - 0.5 * sink)
         pm = ssf(V7_M0, V7_M1, t)
@@ -2558,12 +2574,14 @@ def main():
     ap.add_argument('--v7-alpha', action='store_true',
                     help='with --v7: the map diffuses away to transparency (no Sahaj pixels), eased zoom; --final writes ProRes 4444 with alpha; '
                          'stills/clips are composited over Sahaj frame 0 and over grey')
+    ap.add_argument('--no-sea', action='store_true', help="with --retime-fr: the map does not sink into Sahaj's sea (no horizon)")
     ap.add_argument('--retime-fr', action='store_true',
                     help="Meeting 8: retimed to Darrin's French track (121.25 s; --at/--start/--end in NEW s), fleur-de-lis RIGHT "
                          'flag, ink dissolve to alpha, no scratch mux')
     a = ap.parse_args()
-    global GEN_FLAG, GEN_SMOKE, V6, V7, V7_ALPHA, V7_FEATHER, RETIME_FR
+    global GEN_FLAG, GEN_SMOKE, V6, V7, V7_ALPHA, V7_FEATHER, RETIME_FR, NO_SEA
     RETIME_FR = a.retime_fr
+    NO_SEA = a.no_sea
     if RETIME_FR and a.end == DUR:
         a.end = FR_DUR
     V7_FEATHER = a.v7_feather
