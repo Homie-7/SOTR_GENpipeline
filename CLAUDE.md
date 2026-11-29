@@ -175,7 +175,12 @@ v3) is finishing an approved picture: upscales, the restore, grades, encodes, de
 
 ## Current stage
 
-### 2026-11-26, latest (POST, Mac on T9): F68, S5 CAMPS-WITH-CANNON ALTERNATIVE PROMOTED. 0 cr (balance 1,961.85).
+### 2026-11-29, latest (POST, PC): PC SYNC + PC CLEAN-UP. 0 cr (balance 1,961.85).
+
+- Mac 26-29 Nov media copied T9 -> D: (180 files, sha256, 0 bad); `01_FINAL_FOR_SHOW` 95/95 verified on D:. `S5_camps_with_cannon/` stays T9-only (= ALTERNATIVE show files).
+  Clean-up on the PC only: 25.96 GB to `D:\SOTR\_DELETE_ME_2026-11-29\` (moves TSV beside it); Homie empties it. Nothing waits on Homie.
+
+### 2026-11-26, earlier (POST, Mac on T9): F68, S5 CAMPS-WITH-CANNON ALTERNATIVE PROMOTED. 0 cr (balance 1,961.85).
 
 - Homie F68: "I need you to keep it as an alterntive alongside the original". `01_FINAL_FOR_SHOW/1_PLAY_THESE_IN_ORDER/S05_the-camps/ALTERNATIVE_camps-ending-with-cannon_one-file/` (4 x 1080, 7:18.92, ends in black), sha256 verified; read-me + `_SHA256.txt` updated; originals unchanged.
   Open: copy the new S5 files to D: on the PC with sha256.
